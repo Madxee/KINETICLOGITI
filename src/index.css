@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 56% 6%;
+    --foreground: 40 23% 93%;
+    --card: 226 45% 11%;
+    --card-foreground: 40 23% 93%;
+    --popover: 226 45% 11%;
+    --popover-foreground: 40 23% 93%;
+    --primary: 36 100% 47%;
+    --primary-foreground: 228 56% 6%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 228 30% 20%;
+    --muted-foreground: 222 10% 58%;
+    --accent: 36 100% 47%;
+    --accent-foreground: 228 56% 6%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 228 30% 20%;
+    --input: 228 30% 20%;
+    --ring: 36 100% 47%;
+    --radius: 0.75rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-text-primary;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  * {
+    @apply border-border/10;
+  }
+
+  ::selection {
+    background-color: rgba(242, 140, 0, 0.3);
+    color: #F0EDE6;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(17, 25, 54, 0.6);
+    border: 1px solid rgba(240, 237, 230, 0.08);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-panel:hover {
+    border-color: rgba(242, 140, 0, 0.3);
+    transform: translateY(-4px);
+  }
+
+  .glass-panel-highlighted {
+    background: rgba(17, 25, 54, 0.8);
+    border: 1px solid rgba(242, 140, 0, 0.25);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background-image: linear-gradient(180deg, rgba(242, 140, 0, 0.08) 0%, transparent 40%);
+  }
+
+  .btn-primary {
+    background: #F28C00;
+    color: #0A1128;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 14px 32px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: #FF6B35;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(242, 140, 0, 0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(240, 237, 230, 0.2);
+    color: #F0EDE6;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 14px 32px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    border-color: #F28C00;
+    color: #F28C00;
+  }
+
+  .label-style {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+}
